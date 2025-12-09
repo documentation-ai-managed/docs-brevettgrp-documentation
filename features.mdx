@@ -1,0 +1,114 @@
+---
+title: Key Features and Services
+description: Explore the main features and services offered by Brevett Group to enhance your online presence and industry engagement.
+---
+
+## Overview
+
+Brevett Group leverages WordPress to deliver powerful tools for website management, content creation, and customized services. You gain access to intuitive dashboards, seamless content workflows, and tailored solutions that boost your online visibility. Discover how these features streamline your operations and engage your audience effectively.
+
+<Columns cols={3}>
+  <Card title="Website Management" icon="settings" href="/docs/management">
+    Monitor performance, update plugins, and secure your site with ease.
+  </Card>
+  <Card title="Content Creation" icon="edit-3" href="/docs/content">
+    Build engaging posts, pages, and multimedia content rapidly.
+  </Card>
+  <Card title="Customization" icon="palette" href="/docs/customize">
+    Adapt themes, add custom code, and match your brand perfectly.
+  </Card>
+</Columns>
+
+## Website Management Tools
+
+You manage your Brevett Group WordPress site through a centralized dashboard. Key tools include plugin management, backup scheduling, and analytics integration.
+
+<Steps>
+  <Step title="Access Dashboard" icon="monitor">
+    Log in to your WordPress admin panel at `{your-site}/wp-admin`.
+  </Step>
+  <Step title="Update Components" icon="refresh-cw">
+    Navigate to **Plugins > Installed Plugins** and click **Update Now** for security patches.
+  </Step>
+  <Step title="Schedule Backups" icon="database">
+    Install a plugin like UpdraftPlus and configure automated daily backups.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Enable two-factor authentication on your admin login to enhance security.
+</Callout>
+
+## Content Creation Capabilities
+
+Create dynamic content using WordPress's Gutenberg editor. You build reusable blocks for posts, pages, and custom layouts.
+
+<CodeGroup tabs="PHP Block,JavaScript Gutenberg">
+  ```php
+  // Register a custom Gutenberg block
+  function brevettgrp_register_block() {
+    register_block_type( 'brevettgrp/feature', array(
+      'render_callback' => 'brevettgrp_feature_block_render',
+    ) );
+  }
+  add_action( 'init', 'brevettgrp_register_block' );
+  ```
+  ```javascript
+  // Gutenberg block editor script
+  import { registerBlockType } from '@wordpress/blocks';
+  registerBlockType( 'brevettgrp/feature', {
+    title: 'Brevett Feature',
+    edit: () => <div>Feature content editor</div>,
+    save: () => <div>Rendered feature</div>,
+  } );
+  ```
+</CodeGroup>
+
+## Service Offerings
+
+Brevett Group provides comprehensive services tailored to your needs.
+
+<Tabs>
+  <Tab title="Managed Hosting" icon="server">
+    Fully managed WordPress hosting with 99.9% uptime, automatic updates, and CDN integration.
+  </Tab>
+  <Tab title="Content Strategy" icon="bar-chart-3">
+    Expert planning for SEO-optimized content calendars and audience growth.
+  </Tab>
+  <Tab title="SEO Optimization" icon="search">
+    On-page SEO, keyword research, and performance audits using tools like Yoast.
+  </Tab>
+</Tabs>
+
+| Service | Key Benefits | Ideal For |
+|---------|--------------|-----------|
+| Managed Hosting | Uptime guarantee, security scans | Businesses needing reliability |
+| Content Strategy | Engagement boost, SEO focus | Marketing teams |
+| SEO Optimization | Traffic increase, rankings | E-commerce sites |
+
+## Customization Options
+
+Tailor your site to reflect your brand with advanced options.
+
+<ExpandableGroup>
+  <Expandable title="Theme Customization" default-open="true">
+    Use the Customizer to adjust colors (e.g., primary: `#0e7aa7`), fonts, and layouts. Add custom CSS via **Appearance > Customize > Additional CSS**.
+  </Expandable>
+  <Expandable title="Advanced Widgets">
+    Extend functionality with custom widgets. Register them in your theme's `functions.php`:
+
+    ```php
+    function brevettgrp_custom_widget() {
+      register_sidebar( array(
+        'name' => 'Brevett Sidebar',
+        'id' => 'brevett-sidebar',
+      ) );
+    }
+    add_action( 'widgets_init', 'brevettgrp_custom_widget' );
+    ```
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="success">
+  Contact Brevett Group support for premium customization assistance.
+</Callout>

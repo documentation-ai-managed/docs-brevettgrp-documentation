@@ -1,0 +1,112 @@
+---
+title: Welcome to Brevett Group
+description: An overview of Brevett Group, our mission, and how we leverage WordPress to deliver exceptional online experiences and services.
+---
+
+## Overview
+
+Welcome to Brevett Group, your partner in crafting dynamic online presences powered by WordPress. You build and manage websites that engage users and drive results using the flexibility of WordPress. Our expertise ensures seamless integration, custom themes, and scalable solutions tailored to your needs.
+
+<Columns cols={3}>
+  <Card title="Company Overview" icon="users" href="/docs/company">
+    Discover our history, team, and commitment to excellence in digital services.
+  </Card>
+  <Card title="WordPress Expertise" icon="wordpress" href="/docs/wordpress">
+    Learn how you integrate WordPress for robust, content-driven websites.
+  </Card>
+  <Card title="Get Started" icon="rocket" href="/docs/quickstart">
+    Follow our guide to launch your first Brevett Group project.
+  </Card>
+</Columns>
+
+## Our Mission and Core Values
+
+Brevett Group empowers businesses with innovative WordPress solutions. You focus on core values like innovation, reliability, and user-centric design to deliver exceptional experiences.
+
+<ExpandableGroup>
+  <Expandable title="Innovation" default-open="true">
+    You stay ahead with the latest WordPress plugins and custom developments. Embrace cutting-edge features to differentiate your online presence.
+  </Expandable>
+  <Expandable title="Reliability">
+    Count on secure, performant sites that scale with your growth. Regular updates and backups keep everything running smoothly.
+  </Expandable>
+  <Expandable title="User-Centric Design">
+    Prioritize intuitive interfaces that convert visitors into loyal customers.
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="info">
+  Our mission: Transform ideas into impactful digital realities using WordPress as the foundation.
+</Callout>
+
+## WordPress Integration
+
+You integrate WordPress effortlessly into your projects. Follow these steps to set up a Brevett Group site.
+
+<Steps>
+  <Step title="Install WordPress" icon="download">
+    Download the latest version from the official site.
+
+    <CodeGroup tabs="CLI,Composer">
+    ```bash
+    wp core download --path=/var/www/html
+    ```
+    ```bash
+    composer create-project wordpress/wordpress /var/www/html
+    ```
+    </CodeGroup>
+  </Step>
+  <Step title="Configure Database">
+    Edit `wp-config.php` with your credentials.
+
+````php
+define('DB_NAME', 'brevettgrp_db');
+define('DB_USER', 'brevett_user');
+define('DB_PASSWORD', 'secure_password');
+define('DB_HOST', 'localhost');
+````
+  </Step>
+  <Step title="Activate Theme">
+    Upload your custom Brevett theme via the dashboard.
+  </Step>
+</Steps>
+
+<Tabs>
+  <Tab title="Theme Customization" icon="brush">
+    Customize your site with our brand color.
+
+    ```css
+    :root {
+      --primary-color: #0e7aa7;
+    }
+
+    .header {
+      background-color: var(--primary-color);
+    }
+    ```
+  </Tab>
+  <Tab title="Plugin Recommendations" icon="puzzle">
+    Essential plugins for Brevett sites:
+
+    | Plugin          | Purpose                  |
+    |-----------------|--------------------------|
+    | Yoast SEO      | Optimize for search      |
+    | WP Rocket      | Boost performance        |
+    | Contact Form 7 | Handle inquiries         |
+  </Tab>
+</Tabs>
+
+## Brand Identity
+
+Embrace our brand color `#0e7aa7` for consistency. Use it in CSS variables or inline styles to maintain visual unity across your WordPress sites.
+
+```scss
+$brevett-blue: #0e7aa7;
+
+.button {
+  background: $brevett-blue;
+  color: white;
+}
+```
+
+You now have everything to build stunning WordPress experiences with Brevett Group. Explore our docs to dive deeper.

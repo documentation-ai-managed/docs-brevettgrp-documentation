@@ -1,0 +1,129 @@
+---
+title: Changelog
+description: A record of updates, improvements, and new features released for Brevett Group's documentation and services.
+---
+
+## Overview
+
+Track all changes to Brevett Group's documentation and WordPress services here. You receive timely notifications about new features, bug fixes, and improvements that enhance your experience with our WordPress-based platform. Review the latest releases to stay current with updates that streamline your workflow.
+
+<Columns cols={3}>
+  <Card title="Latest Release" icon="zap" href="#latest">
+    Discover v2.1.0 enhancements for faster documentation access.
+  </Card>
+  <Card title="Version History" icon="clock" href="#history">
+    Full list of past releases and migration guides.
+  </Card>
+  <Card title="Report Issues" icon="bug" href="https://github.com/brevettgrp/docs/issues" target="_blank">
+    Found a problem? Submit feedback directly.
+  </Card>
+</Columns>
+
+<Callout kind="info">
+  Enable email notifications in your account settings to get instant alerts on major releases.
+</Callout>
+
+## Recent Releases
+
+Stay updated with our most recent versions. Each release includes detailed changelogs, migration steps, and WordPress compatibility notes.
+
+<Update label="2024-10-15" description="v2.1.0" tags={["feature", "improvement"]}>
+  ## New Features
+
+  - Added real-time search across all documentation pages with fuzzy matching.
+  - Introduced dark mode toggle for better low-light reading.
+
+  ## Improvements
+
+  - Optimized page load times by `{25%}` using lazy-loaded assets.
+  - Enhanced mobile responsiveness for WordPress admin integration guides.
+
+  ## Bug Fixes
+
+  - Fixed broken links in API reference sections.
+  - Resolved console errors on Safari browsers during navigation.
+</Update>
+
+<Update label="2024-09-20" description="v2.0.0" tags={["feature", "breaking"]}>
+  ## New Features
+
+  - Launched interactive WordPress plugin configuration wizard.
+  - Integrated live code editor for testing snippets directly in docs.
+
+  ## Breaking Changes
+
+  - Updated authentication flow; migrate your `{API_KEY}` to the new endpoint `/v2/auth`.
+
+  ## Bug Fixes
+
+  - Corrected caching issues causing stale documentation content.
+  - Patched security vulnerability in embedded iframe previews.
+</Update>
+
+<Update label="2024-08-10" description="v1.5.0" tags={["bugfix", "improvement"]}>
+  ## Improvements
+
+  - Streamlined navigation with breadcrumb trails on all pages.
+  - Added syntax highlighting for PHP and JavaScript in code examples.
+
+  ## Bug Fixes
+
+  - Repaired table rendering on documentation overview pages.
+  - Fixed anchor link jumping in expandable sections.
+</Update>
+
+## How to Update Your Site
+
+Follow these steps to apply the latest changes to your Brevett Group WordPress integration.
+
+<Steps>
+  <Step title="Backup Your Site" icon="database">
+    Create a full backup using your hosting provider's tools or plugins like UpdraftPlus.
+  </Step>
+  <Step title="Update Plugin" icon="download">
+    <Tabs>
+      <Tab title="WordPress Dashboard" icon="wordpress">
+        Navigate to Plugins > Installed Plugins and click Update Now for Brevett Group.
+      </Tab>
+      <Tab title="WP-CLI" icon="terminal">
+        ```bash
+        wp plugin update brevettgrp-docs --path=/var/www/site
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step title="Verify Changes" icon="check-circle">
+    Clear caches and test key features like search and dark mode.
+  </Step>
+</Steps>
+
+## Version Comparison
+
+| Version | Release Date | Key Features | WordPress Compatibility |
+|---------|--------------|--------------|--------------------------|
+| v2.1.0  | 2024-10-15  | Real-time search, Dark mode | 6.4+                    |
+| v2.0.0  | 2024-09-20  | Config wizard, Live editor | 6.3+                    |
+| v1.5.0  | 2024-08-10  | Breadcrumbs, Syntax highlighting | 6.2+                |
+
+<ExpandableGroup>
+  <Expandable title="Migration Guide for v2.0.0" default-open="false">
+    If upgrading from v1.x, update your config file:
+
+    <CodeGroup tabs="PHP,JavaScript">
+      ```php
+      // config.php - Updated endpoint
+      define('BREVETT_API_URL', 'https://api.brevettgrp.com/v2');
+      ```
+      ```javascript
+      // config.js - New auth header
+      const config = {
+        headers: { Authorization: `Bearer ${token}` }
+      };
+      ```
+    </CodeGroup>
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="tip">
+  Check the [GitHub repository](https://github.com/brevettgrp/docs) for full commit history and contributor credits.
+</Callout>

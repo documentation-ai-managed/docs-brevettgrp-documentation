@@ -1,0 +1,153 @@
+---
+title: Frequently Asked Questions
+description: Common questions and answers about Brevett Group's WordPress-based platform and services to help users get the most out of our offerings.
+---
+
+## Overview
+
+You have questions about Brevett Group's WordPress platform? Find detailed answers here on setup, services, troubleshooting, and support. Use the expandable sections below to explore common topics.
+
+<Callout kind="info">
+  Check our [knowledge base](/kb) first for self-service solutions before contacting support.
+</Callout>
+
+## WordPress Setup and Configuration
+
+<ExpandableGroup>
+
+<Expandable title="How do I install a custom theme on Brevett Group's WordPress sites?">
+
+Follow these steps to upload and activate a custom theme securely.
+
+<Steps>
+  <Step title="Download Theme" icon="download">
+    Obtain your theme ZIP file from the developer or marketplace.
+  </Step>
+  <Step title="Upload via Dashboard" icon="upload">
+    Log in to your WordPress admin at `{your-site}.brevettgrp.com/wp-admin`.
+    
+    Navigate to **Appearance > Themes > Add New > Upload Theme**.
+  </Step>
+  <Step title="Activate" icon="check-circle">
+    Click **Activate** after installation completes.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="PHP Config">
+  ```php
+  // Add to functions.php for theme support
+  function brevettgrp_theme_setup() {
+      add_theme_support('title-tag');
+      add_theme_support('post-thumbnails');
+  }
+  add_action('after_setup_theme', 'brevettgrp_theme_setup');
+  ```
+</CodeGroup>
+
+</Expandable>
+
+<Expandable title="What is the recommended wp-config.php setup for Brevett Group sites?">
+
+Edit your `wp-config.php` file to optimize for our hosting environment.
+
+````jsx
+<CodeGroup tabs="Production,Development">
+  ```php
+  // Production - Brevett Group optimized
+  define('WP_DEBUG', false);
+  define('WP_MEMORY_LIMIT', '256M');
+  define('AUTOMATIC_UPDATER_IS_ALWAYS_ON', true);
+  
+  // Database config (provided on signup)
+  define('DB_NAME', 'brevettgrp_prod');
+  ```
+  ```php
+  // Development - Enable debugging
+  define('WP_DEBUG', true);
+  define('WP_DEBUG_LOG', true);
+  define('WP_MEMORY_LIMIT', '512M');
+  
+  // Database config
+  define('DB_NAME', 'brevettgrp_dev');
+  ```
+</CodeGroup>
+````
+
+Save changes and verify via **Tools > Site Health**.
+
+</Expandable>
+
+</ExpandableGroup>
+
+## Service Offerings
+
+Brevett Group provides managed WordPress hosting, custom plugin development, and performance optimization services tailored for businesses.
+
+| Service | Description | Starting Price |
+|---------|-------------|----------------|
+| Managed Hosting | Fully managed WordPress with auto-backups and security | $29/month |
+| Custom Themes | Bespoke designs matching your brand (`#0e7aa7` primary color) | $1,500 |
+| Performance Tuning | Caching, CDN integration, image optimization | $99/month |
+
+<Columns cols={3}>
+  <Card title="Hosting Plans" icon="cloud" href="/hosting">
+    Scalable plans with 99.9% uptime.
+  </Card>
+  <Card title="Development Services" icon="code" href="/development">
+    Custom plugins and integrations.
+  </Card>
+  <Card title="Support Packages" icon="headphones" href="/support">
+    24/7 priority assistance.
+  </Card>
+</Columns>
+
+## Troubleshooting Common Issues
+
+<Expandable title="How do I fix a WordPress white screen of death?">
+
+This often stems from plugin conflicts or memory limits.
+
+<Tabs>
+  <Tab title="Increase Memory" icon="settings">
+    
+    Edit `wp-config.php`:
+    
+    ```php
+    define('WP_MEMORY_LIMIT', '512M');
+    ```
+    
+    Restart your site via the Brevett Group dashboard.
+    
+  </Tab>
+  <Tab title="Disable Plugins" icon="x-circle">
+    
+    Rename the `/wp-content/plugins/` folder to `plugins-disabled` via FTP.
+    
+    Access your site, then reactivate plugins one by one.
+    
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Always backup before troubleshooting. Use our one-click backup tool.
+</Callout>
+
+</Expandable>
+
+## Contact and Support Options
+
+Reach our team quickly based on your urgency.
+
+<Steps>
+  <Step title="Submit Ticket" icon="message-circle">
+    Use the support portal at `support.brevettgrp.com`.
+  </Step>
+  <Step title="Live Chat" icon="message-circle">
+    Available 9AM-6PM EST on weekdays.
+  </Step>
+  <Step title="Email Support" icon="mail">
+    Send details to `support@brevettgrp.com`.
+  </Step>
+</Steps>
+
+For emergencies, call +1-800-BREVETT (available 24/7 for premium users).

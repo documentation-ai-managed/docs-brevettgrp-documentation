@@ -1,0 +1,150 @@
+---
+title: Getting Started with Brevett Group Services
+description: A step-by-step guide to quickly set up and begin using Brevett Group's online services and resources.
+---
+
+## Overview
+
+Get up and running with Brevett Group services in minutes. You create an account, set up your WordPress site, access core features, and navigate the dashboard. This guide walks you through each step using the WordPress platform that powers Brevett Group's online presence.
+
+<Callout kind="tip">
+  Prepare your email address and a strong password before starting. Brevett Group services integrate seamlessly with standard WordPress tools.
+</Callout>
+
+## Quickstart Steps
+
+Follow these steps to complete your initial setup.
+
+<Steps>
+  <Step title="Create Account" icon="user-plus">
+    Visit `brevettgroup.com/register` and fill out the form with your details.
+
+    - Enter your full name, business email, and phone number.
+    - Choose a secure password (at least 12 characters).
+    - Agree to the terms and submit.
+
+    Check your inbox for a verification email and click the link to activate.
+  </Step>
+
+  <Step title="Initial WordPress Setup" icon="settings">
+    Log in at `brevettgroup.com/wp-admin` using your new credentials.
+
+    Update basic site settings:
+
+````bash
+# Access WP-CLI if available (optional for advanced users)
+wp core update
+wp plugin update --all
+````
+
+    Customize your site title and tagline under **Settings > General**.
+  </Step>
+
+  <Step title="Access Key Features" icon="star">
+    From the dashboard, explore these essentials:
+
+    | Feature       | Location              | Purpose                  |
+    |---------------|-----------------------|--------------------------|
+    | Content Editor| Posts > Add New      | Create blog posts        |
+    | Pages         | Pages > Add New      | Build static pages       |
+    | Plugins       | Plugins > Installed  | Extend functionality     |
+    | Themes        | Appearance > Themes  | Customize design         |
+
+    Install recommended plugins like Yoast SEO via **Plugins > Add New**.
+  </Step>
+
+  <Step title="Basic Navigation" icon="compass">
+    Use the admin bar at the top for quick actions. Hover over menu items for flyouts.
+
+    Bookmark these URLs:
+    - Dashboard: `brevettgroup.com/wp-admin`
+    - Site frontend: `brevettgroup.com`
+  </Step>
+</Steps>
+
+## Platform-Specific Access
+
+Access your Brevett Group dashboard across devices.
+
+<Tabs>
+  <Tab title="Desktop" icon="monitor">
+    Use modern browsers like Chrome or Firefox. Enable JavaScript for full functionality.
+
+    <Image
+      src="https://via.placeholder.com/800x400/0e7aa7/ffffff?text=Desktop+Dashboard"
+      alt="Brevett Group WordPress dashboard on desktop"
+      width="800"
+      height="400"
+    />
+  </Tab>
+
+  <Tab title="Mobile" icon="smartphone">
+    Install the WordPress app from your app store.
+
+    ```bash
+    # iOS: Search "WordPress" in App Store
+    # Android: Search "WordPress" in Play Store
+    ```
+  </Tab>
+</Tabs>
+
+## Key Features Overview
+
+Discover core capabilities with these quick links.
+
+<Columns cols={3}>
+  <Card title="Content Management" icon="edit-3" href="/docs/content">
+    Create and manage posts, pages, and media using the intuitive WordPress editor.
+  </Card>
+
+  <Card title="SEO Tools" icon="search" href="/docs/seo">
+    Optimize your site with built-in plugins and best practices.
+  </Card>
+
+  <Card title="Analytics" icon="bar-chart-3" href="/docs/analytics">
+    Track performance and visitor insights directly from the dashboard.
+  </Card>
+</Columns>
+
+## Advanced Navigation Tips
+
+<Expandable title="Common Dashboard Shortcuts" default-open="false">
+
+Use these keyboard shortcuts for efficiency:
+
+- `Alt + F8`: Insert shortcode
+- `Ctrl + S`: Save post/page
+- `G G`: Go to dashboard search
+
+For custom navigation, edit your `functions.php` file:
+
+````php
+// Add custom menu item
+function brevett_custom_menu() {
+  add_menu_page(
+    'Brevett Services',
+    'Services',
+    'read',
+    'brevett-services',
+    'brevett_services_page'
+  );
+}
+add_action('admin_menu', 'brevett_custom_menu');
+````
+
+</Expandable>
+
+```mermaid
+sequenceDiagram
+  participant U as You
+  participant S as Brevett Site
+  participant WP as WordPress
+
+  U->>S: Register account
+  S->>U: Verification email
+  U->>S: Verify & login
+  S->>WP: Dashboard access
+  WP->>U: Features ready
+```
+
+You now have a fully operational Brevett Group site. Explore features and contact support at `support@brevettgroup.com` for assistance.
